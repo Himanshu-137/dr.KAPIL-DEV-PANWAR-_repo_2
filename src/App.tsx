@@ -5,6 +5,7 @@
 
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
+import { Phone, MessageCircle, Calendar } from 'lucide-react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import AboutSection from './components/AboutSection';
@@ -285,6 +286,34 @@ export default function App() {
       </div>
 
       <Footer onNavigate={navigateToPage} />
+
+      {currentView === 'public' && (
+        <div className="lg:hidden fixed bottom-5 left-4 right-4 z-45 bg-white/90 backdrop-blur-md border border-slate-200/60 rounded-[20px] shadow-[0_16px_40px_rgba(15,23,42,0.15)] p-2.5 flex items-center justify-between gap-2">
+          <a
+            href="tel:+919837011400"
+            className="flex-1 flex items-center justify-center space-x-2 py-3 bg-slate-900 text-white rounded-[14px] text-xs font-semibold hover:bg-slate-850 active:scale-95 transition-all duration-200"
+          >
+            <Phone className="w-4 h-4 text-white" />
+            <span>Call</span>
+          </a>
+          <a
+            href="https://wa.me/919837011400?text=Hello%20Dr.%20Kapil%20Dev%20Panwar%2C%20I%20would%20like%20to%20inquire%20about%20booking%20an%20appointment%20for%20a%20gastro%20consultation."
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex-1 flex items-center justify-center space-x-2 py-3 bg-emerald-600 text-white rounded-[14px] text-xs font-semibold hover:bg-emerald-700 active:scale-95 transition-all duration-200"
+          >
+            <MessageCircle className="w-4 h-4 text-white fill-current" />
+            <span>WhatsApp</span>
+          </a>
+          <button
+            onClick={() => navigateToPage('contact')}
+            className="flex-1 flex items-center justify-center space-x-2 py-3 bg-blue-600 text-white rounded-[14px] text-xs font-semibold hover:bg-blue-700 active:scale-95 transition-all duration-200"
+          >
+            <Calendar className="w-4 h-4 text-white" />
+            <span>Book</span>
+          </button>
+        </div>
+      )}
     </div>
   );
 }

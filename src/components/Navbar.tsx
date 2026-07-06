@@ -5,6 +5,8 @@
 
 import { useState, useEffect, FormEvent } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
+import { useLanguage } from '../context/LanguageContext';
+import LanguageSwitcher from './LanguageSwitcher';
 import { Stethoscope, User, Calendar, Menu, X, Shield, LayoutDashboard, Globe, AlertTriangle, Home, BookOpen, Image, ChevronRight, Activity } from 'lucide-react';
 
 interface NavbarProps {
@@ -24,6 +26,7 @@ export default function Navbar({
   onOpenBooking,
   onOpenEmergency,
 }: NavbarProps) {
+  const { language, t } = useLanguage();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [showAdminLogin, setShowAdminLogin] = useState(false);
@@ -54,50 +57,50 @@ export default function Navbar({
 
   const menuItems = [
     { 
-      name: 'Home', 
+      name: t('navHome'), 
       page: 'home', 
       icon: Home, 
-      description: 'Return to welcome page',
+      description: language === 'en' ? 'Return to welcome page' : 'मुख्य पृष्ठ पर वापस जाएं',
       color: 'from-blue-500/10 to-blue-600/5',
       iconColor: 'text-blue-600',
     },
     { 
-      name: 'About Dr. Panwar', 
+      name: t('navAbout'), 
       page: 'about', 
       icon: User, 
-      description: 'Academic credentials & profile',
+      description: language === 'en' ? 'Academic credentials & profile' : 'डॉक्टर साहब की योग्यता और परिचय',
       color: 'from-indigo-500/10 to-indigo-600/5',
       iconColor: 'text-indigo-600',
     },
     { 
-      name: 'Specialties', 
+      name: t('navSpecialties'), 
       page: 'treatments', 
       icon: Stethoscope, 
-      description: 'Gastroenterology treatments',
+      description: language === 'en' ? 'Gastroenterology treatments' : 'गैस्ट्रोएंटरोलॉजी चिकित्सा व उपचार',
       color: 'from-emerald-500/10 to-emerald-600/5',
       iconColor: 'text-emerald-600',
     },
     { 
-      name: 'Education & Blog', 
+      name: t('navBlog'), 
       page: 'blog', 
       icon: BookOpen, 
-      description: 'Liver & gastro health insights',
+      description: language === 'en' ? 'Liver & gastro health insights' : 'लिवर एवं पेट स्वास्थ्य से जुड़ी जानकारी',
       color: 'from-purple-500/10 to-purple-600/5',
       iconColor: 'text-purple-600',
     },
     { 
-      name: 'Clinic Lab & Gallery', 
+      name: t('navGallery'), 
       page: 'gallery', 
       icon: Image, 
-      description: 'View advanced facility tour',
+      description: language === 'en' ? 'View advanced facility tour' : 'आधुनिक क्लिनिक व लैब का दौरा',
       color: 'from-cyan-500/10 to-cyan-600/5',
       iconColor: 'text-cyan-600',
     },
     { 
-      name: 'Book & Contact', 
+      name: t('navContact'), 
       page: 'contact', 
       icon: Calendar, 
-      description: 'Consultation scheduler',
+      description: language === 'en' ? 'Consultation scheduler' : 'परामर्श हेतु स्लॉट बुक करें',
       color: 'from-amber-500/10 to-amber-600/5',
       iconColor: 'text-amber-600',
     },
@@ -139,7 +142,7 @@ export default function Navbar({
                   Dr. K. D. Panwar
                 </span>
                 <span className="font-sans text-[10px] uppercase tracking-widest text-[#2563EB] font-semibold block leading-none">
-                  Gastroenterology & Hepatology
+                  {language === 'en' ? 'Gastroenterology & Hepatology' : 'गैस्ट्रोएंटरोलॉजी एवं हेपेटोलॉजी'}
                 </span>
               </div>
             </div>
@@ -182,13 +185,14 @@ export default function Navbar({
 
             {/* CTA Actions */}
             <div className="hidden sm:flex items-center space-x-3">
+              <LanguageSwitcher variant="navbar" className="mr-1" />
               {currentView === 'admin' ? (
                 <button
                   onClick={() => onViewChange('public')}
                   className="group flex items-center space-x-1.5 px-4.5 py-2 text-sm font-semibold text-[#2563EB] bg-white border border-[#2563EB]/30 hover:border-[#2563EB] hover:bg-[#2563EB]/5 rounded-[16px] transition-all duration-300 hover:scale-[1.03] active:scale-[0.97]"
                 >
                   <Globe className="w-4 h-4 text-[#2563EB] transition-transform duration-300 group-hover:rotate-12" />
-                  <span>Exit Admin Portal</span>
+                  <span>{t('exitAdmin')}</span>
                 </button>
               ) : (
                 <button
@@ -196,7 +200,7 @@ export default function Navbar({
                   className="group flex items-center space-x-1.5 px-4.5 py-2 text-sm font-semibold text-[#2563EB] bg-white border border-[#2563EB]/30 hover:border-[#2563EB] hover:bg-[#2563EB]/5 rounded-[16px] transition-all duration-300 hover:scale-[1.03] active:scale-[0.97]"
                 >
                   <Shield className="w-4 h-4 text-[#2563EB] transition-transform duration-300 group-hover:rotate-12" />
-                  <span>Admin Desk</span>
+                  <span>{t('adminDesk')}</span>
                 </button>
               )}
 
@@ -205,7 +209,7 @@ export default function Navbar({
                 className="flex items-center space-x-1 px-3.5 py-2 text-xs font-semibold text-red-600 bg-red-50 hover:bg-red-100 rounded-[12px] transition-all duration-300 hover:scale-[1.03] active:scale-[0.97]"
               >
                 <AlertTriangle className="w-3.5 h-3.5" />
-                <span>24/7 ER</span>
+                <span>{t('erHotline')}</span>
               </button>
 
               <button
@@ -216,7 +220,7 @@ export default function Navbar({
                 }}
               >
                 <Calendar className="w-4 h-4 transition-transform duration-300 group-hover:rotate-12" />
-                <span>Schedule Consultation</span>
+                <span>{t('scheduleConsultation')}</span>
               </button>
             </div>
 
@@ -249,6 +253,17 @@ export default function Navbar({
               className="lg:hidden bg-white/95 backdrop-blur-xl border-t border-gray-100 shadow-2xl absolute w-full left-0 z-40 overflow-hidden"
             >
               <div className="px-5 py-6 space-y-6 max-h-[calc(100vh-80px)] overflow-y-auto">
+                {/* Language Switcher for Mobile Drawer */}
+                <div className="flex items-center justify-between pb-4 border-b border-gray-100">
+                  <div className="flex items-center space-x-2 text-gray-800">
+                    <Globe className="w-4 h-4 text-[#2563EB]" />
+                    <span className="font-display font-bold text-sm">
+                      {language === 'en' ? 'Select Language' : 'भाषा का चयन करें'}
+                    </span>
+                  </div>
+                  <LanguageSwitcher variant="mobile" />
+                </div>
+
                 {currentView === 'public' && (
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                     {menuItems.map((item, idx) => {

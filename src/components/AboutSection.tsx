@@ -27,13 +27,37 @@ export default function AboutSection() {
               <div className="absolute inset-0 bg-blue-100/50 rounded-[32px] transform rotate-1.5 pointer-events-none"></div>
 
               {/* Main Image */}
-              <div className="relative bg-white p-4 rounded-[32px] border border-gray-100 shadow-md">
+              <div className="relative bg-white p-4 rounded-[32px] border border-gray-100 shadow-md overflow-hidden">
+                {/* Verified Specialist floating badge */}
+                <div className="absolute top-8 right-8 px-3 py-1.5 bg-slate-900/90 backdrop-blur-md rounded-full text-white text-[10px] font-bold tracking-wider uppercase flex items-center space-x-1.5 border border-white/10 z-10 shadow-lg">
+                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                  <span>Verified Practitioner</span>
+                </div>
+
                 <img
                   src={drPanwarPortrait}
                   alt="Dr. Kapil Dev Panwar Consulting"
                   className="rounded-2xl h-[480px] w-full object-cover object-[center_top] contrast-105 hover:scale-[1.01] transition-all duration-500 shadow-inner"
                   referrerPolicy="no-referrer"
                 />
+
+                {/* License verification footer bar */}
+                <div className="absolute bottom-24 left-8 right-8 p-3 bg-white/95 backdrop-blur-md rounded-xl border border-blue-50/50 shadow-md flex items-center justify-between">
+                  <div className="flex items-center space-x-2">
+                    <div className="w-6 h-6 rounded-full bg-emerald-100 flex items-center justify-center">
+                      <svg className="w-3.5 h-3.5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M5 13l4 4L19 7" />
+                      </svg>
+                    </div>
+                    <div>
+                      <span className="text-[9px] text-gray-400 uppercase font-bold tracking-wider block">NMC Registered</span>
+                      <span className="text-xs font-bold text-premium-navy block">Reg No. UP-48120</span>
+                    </div>
+                  </div>
+                  <span className="text-[9px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-md uppercase border border-emerald-100/50">
+                    Active Status
+                  </span>
+                </div>
 
                 <div className="mt-4 p-4 bg-premium-navy rounded-xl text-white flex items-center justify-between">
                   <div className="space-y-1">
