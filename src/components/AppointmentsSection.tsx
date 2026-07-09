@@ -8,6 +8,7 @@ import { motion } from 'motion/react';
 import { Calendar, Clock, AlertTriangle, ShieldCheck, HeartPulse, UserCheck, RefreshCw } from 'lucide-react';
 import { db } from '../data/mockDatabase';
 import confetti from 'canvas-confetti';
+import { useLanguage } from '../context/LanguageContext';
 
 interface AppointmentsSectionProps {
   initialCondition?: string;
@@ -15,6 +16,7 @@ interface AppointmentsSectionProps {
 
 export default function AppointmentsSection({ initialCondition = '' }: AppointmentsSectionProps) {
   const profile = db.getProfile();
+  const { language } = useLanguage();
   
   const [formData, setFormData] = useState({
     patientName: '',
@@ -22,7 +24,7 @@ export default function AppointmentsSection({ initialCondition = '' }: Appointme
     phone: '',
     date: '',
     timeSlot: '',
-    condition: initialCondition || 'General Consultation',
+    condition: initialCondition || (language === 'en' ? 'General Consultation' : 'सामान्य परामर्श (पेट दर्द/एसिडिटी)'),
     message: '',
     urgency: 'routine' as 'routine' | 'urgent' | 'emergency',
   });
@@ -35,7 +37,7 @@ export default function AppointmentsSection({ initialCondition = '' }: Appointme
     '05:30 PM', '06:00 PM', '06:30 PM', '07:00 PM', '07:30 PM'
   ];
 
-  const gastroConditions = [
+  const gastroConditions = language === 'en' ? [
     'General Consultation',
     'Endoscopy Diagnostic',
     'Colonoscopy Diagnostic',
@@ -45,6 +47,16 @@ export default function AppointmentsSection({ initialCondition = '' }: Appointme
     'IBS & Bloating Management',
     'Chronic Constipation',
     'Stomach / Peptic Ulcers'
+  ] : [
+    'सामान्य परामर्श (पेट दर्द/एसिडिटी)',
+    'एंडोस्कोपी जाँच (Endoscopy)',
+    'कोलोनोस्कोपी जाँच (Colonoscopy)',
+    'एसिडिटी और सीने में जलन (GERD)',
+    'लिवर रोग / फैटी लिवर',
+    'कोलाइटिस / आंतों की सूजन (IBD)',
+    'गैस और पेट फूलना (IBS)',
+    'कब्ज की समस्या',
+    'पेट के छाले / अल्सर'
   ];
 
   const handleSubmit = (e: FormEvent) => {
@@ -83,7 +95,7 @@ export default function AppointmentsSection({ initialCondition = '' }: Appointme
         phone: '',
         date: '',
         timeSlot: '',
-        condition: 'General Consultation',
+        condition: language === 'en' ? 'General Consultation' : 'सामान्य परामर्श (पेट दर्द/एसिडिटी)',
         message: '',
         urgency: 'routine',
       });
@@ -110,13 +122,15 @@ export default function AppointmentsSection({ initialCondition = '' }: Appointme
             <div className="space-y-6">
               <div className="inline-flex items-center space-x-1.5 px-3 py-1 bg-emerald-50 text-emerald-700 text-xs font-semibold rounded-full uppercase tracking-wider">
                 <ShieldCheck className="w-3.5 h-3.5" />
-                <span>Priority Clinical Care</span>
+                <span>{language === 'en' ? 'Priority Clinical Care' : 'प्राथमिकता चिकित्सकीय देखभाल'}</span>
               </div>
               <h2 className="font-display font-bold text-3xl sm:text-4xl text-premium-navy tracking-tight">
-                Secure Your Advanced Diagnosis
+                {language === 'en' ? 'Secure Your Advanced Diagnosis' : 'अपनी अत्याधुनिक जाँच सुनिश्चित करें'}
               </h2>
               <p className="font-sans text-gray-500 text-sm sm:text-base leading-relaxed">
-                Schedule a priority, fully confidential clinic visit with <strong>{profile.name}</strong>. All bookings undergo swift digital triage by our medical secretary.
+                {language === 'en' 
+                  ? `Schedule a priority, fully confidential clinic visit with ${profile.name}. All bookings undergo swift digital triage by our medical secretary.`
+                  : `${profile.name} के साथ एक प्राथमिकता और पूरी तरह से गोपनीय परामर्श समय तय करें। हमारे क्लिनिक सचिव द्वारा तुरंत पुष्टि की जाएगी।`}
               </p>
             </div>
 
@@ -127,8 +141,14 @@ export default function AppointmentsSection({ initialCondition = '' }: Appointme
                   <Clock className="w-5 h-5" />
                 </div>
                 <div>
-                  <h4 className="font-display font-semibold text-sm text-premium-navy">Swift 2-Hour Confirmation</h4>
-                  <p className="font-sans text-xs text-gray-500 mt-1">Our clinic secretary confirms your selected slot via SMS or phone callback within 2 hours of booking.</p>
+                  <h4 className="font-display font-semibold text-sm text-premium-navy">
+                    {language === 'en' ? 'Swift 2-Hour Confirmation' : '2 घंटे में त्वरित पुष्टि'}
+                  </h4>
+                  <p className="font-sans text-xs text-gray-500 mt-1">
+                    {language === 'en'
+                      ? 'Our clinic secretary confirms your selected slot via SMS or phone callback within 2 hours of booking.'
+                      : 'हमारी क्लिनिक सचिव बुकिंग के 2 घंटे के भीतर एसएमएस या फोन कॉल द्वारा समय की पुष्टि करती हैं।'}
+                  </p>
                 </div>
               </div>
 
@@ -138,8 +158,14 @@ export default function AppointmentsSection({ initialCondition = '' }: Appointme
                   <AlertTriangle className="w-5 h-5" />
                 </div>
                 <div>
-                  <h4 className="font-display font-semibold text-sm text-premium-navy">Urgency Triage Options</h4>
-                  <p className="font-sans text-xs text-gray-500 mt-1">Flag chronic ulcers or suspected acute liver flare-ups as Urgent for immediate prioritize scheduling.</p>
+                  <h4 className="font-display font-semibold text-sm text-premium-navy">
+                    {language === 'en' ? 'Urgency Triage Options' : 'तत्काल परामर्श विकल्प'}
+                  </h4>
+                  <p className="font-sans text-xs text-gray-500 mt-1">
+                    {language === 'en'
+                      ? 'Flag chronic ulcers or suspected acute liver flare-ups as Urgent for immediate prioritized scheduling.'
+                      : 'गंभीर पेट दर्द या लिवर की तीव्र समस्या होने पर तत्काल अपॉइंटमेंट पाने के लिए "अति आवश्यक" चुनें।'}
+                  </p>
                 </div>
               </div>
 
@@ -149,8 +175,14 @@ export default function AppointmentsSection({ initialCondition = '' }: Appointme
                   <HeartPulse className="w-5 h-5" />
                 </div>
                 <div>
-                  <h4 className="font-display font-semibold text-sm text-premium-navy">Sterile Clinical Safety</h4>
-                  <p className="font-sans text-xs text-gray-500 mt-1">Every scope and procedure room conforms strictly to WHO guidelines, featuring standard disinfection cycles.</p>
+                  <h4 className="font-display font-semibold text-sm text-premium-navy">
+                    {language === 'en' ? 'Sterile Clinical Safety' : 'सुरक्षित एवं स्वच्छ लैब'}
+                  </h4>
+                  <p className="font-sans text-xs text-gray-500 mt-1">
+                    {language === 'en'
+                      ? 'Every scope and procedure room conforms strictly to WHO guidelines, featuring standard disinfection cycles.'
+                      : 'प्रत्येक एंडोस्कोप और जाँच कमरा सख्त स्वास्थ्य नियमों के अनुरूप पूर्णतया सेनिटाइज किया जाता है।'}
+                  </p>
                 </div>
               </div>
             </div>
@@ -158,14 +190,16 @@ export default function AppointmentsSection({ initialCondition = '' }: Appointme
             {/* Helpline */}
             <div className="p-4 bg-premium-navy rounded-2xl text-white text-center sm:text-left flex flex-col sm:flex-row items-center justify-between gap-4">
               <div>
-                <span className="text-[10px] uppercase font-bold text-luxury-gold tracking-widest block leading-none mb-1">Emergency Consultation Hotline</span>
+                <span className="text-[10px] uppercase font-bold text-luxury-gold tracking-widest block leading-none mb-1">
+                  {language === 'en' ? 'Emergency Consultation Hotline' : 'आपातकालीन परामर्श हेल्पलाइन'}
+                </span>
                 <span className="text-sm font-bold font-display">{profile.contact.phone}</span>
               </div>
               <button
                 onClick={() => window.location.href = `tel:${profile.contact.phone}`}
                 className="px-4 py-2 bg-white/10 hover:bg-white/20 text-white rounded-xl text-xs font-semibold border border-white/10 transition-all"
               >
-                Call Secretary
+                {language === 'en' ? 'Call Secretary' : 'सचिव से बात करें'}
               </button>
             </div>
           </motion.div>
@@ -182,17 +216,25 @@ export default function AppointmentsSection({ initialCondition = '' }: Appointme
               {bookingStatus === 'idle' || bookingStatus === 'submitting' ? (
                 <form onSubmit={handleSubmit} className="space-y-6">
                   <div>
-                    <h3 className="font-display font-bold text-xl text-premium-navy">Consultation Scheduler</h3>
-                    <p className="font-sans text-xs text-gray-500 mt-1">Fill out the clinical intake form below to book a consultation.</p>
+                    <h3 className="font-display font-bold text-xl text-premium-navy">
+                      {language === 'en' ? 'Consultation Scheduler' : 'परामर्श अपॉइंटमेंट फॉर्म'}
+                    </h3>
+                    <p className="font-sans text-xs text-gray-500 mt-1">
+                      {language === 'en'
+                        ? 'Fill out the clinical intake form below to book a consultation.'
+                        : 'अपॉइंटमेंट बुक करने के लिए कृपया नीचे दिया गया फॉर्म भरें।'}
+                    </p>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     {/* Patient Name */}
                     <div>
-                      <label className="block text-xs font-semibold text-gray-600 mb-1.5 uppercase tracking-wider">Patient Full Name</label>
+                      <label className="block text-xs font-semibold text-gray-600 mb-1.5 uppercase tracking-wider">
+                        {language === 'en' ? "Patient's Full Name" : 'मरीज का पूरा नाम'}
+                      </label>
                       <input
                         type="text"
-                        placeholder="Enter full name"
+                        placeholder={language === 'en' ? 'Enter full name' : 'पूरा नाम लिखें'}
                         value={formData.patientName}
                         onChange={(e) => setFormData({ ...formData, patientName: e.target.value })}
                         className="w-full px-4 py-3 bg-gray-50 border border-gray-200 focus:border-soft-blue focus:bg-white rounded-xl text-sm transition-all focus:outline-none"
@@ -203,7 +245,9 @@ export default function AppointmentsSection({ initialCondition = '' }: Appointme
 
                     {/* Email */}
                     <div>
-                      <label className="block text-xs font-semibold text-gray-600 mb-1.5 uppercase tracking-wider">Email Address</label>
+                      <label className="block text-xs font-semibold text-gray-600 mb-1.5 uppercase tracking-wider">
+                        {language === 'en' ? 'Email Address' : 'ईमेल पता'}
+                      </label>
                       <input
                         type="email"
                         placeholder="name@example.com"
@@ -219,7 +263,9 @@ export default function AppointmentsSection({ initialCondition = '' }: Appointme
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     {/* Phone */}
                     <div>
-                      <label className="block text-xs font-semibold text-gray-600 mb-1.5 uppercase tracking-wider">Phone Number</label>
+                      <label className="block text-xs font-semibold text-gray-600 mb-1.5 uppercase tracking-wider">
+                        {language === 'en' ? 'Phone Number' : 'मोबाइल नंबर'}
+                      </label>
                       <input
                         type="tel"
                         placeholder="+91 XXXXX XXXXX"
@@ -233,7 +279,9 @@ export default function AppointmentsSection({ initialCondition = '' }: Appointme
 
                     {/* Gastro condition */}
                     <div>
-                      <label className="block text-xs font-semibold text-gray-600 mb-1.5 uppercase tracking-wider">Digestive Condition / Reason</label>
+                      <label className="block text-xs font-semibold text-gray-600 mb-1.5 uppercase tracking-wider">
+                        {language === 'en' ? 'Digestive Condition / Reason' : 'बीमारी / परामर्श का कारण'}
+                      </label>
                       <select
                         value={formData.condition}
                         onChange={(e) => setFormData({ ...formData, condition: e.target.value })}
@@ -250,7 +298,9 @@ export default function AppointmentsSection({ initialCondition = '' }: Appointme
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     {/* Date */}
                     <div>
-                      <label className="block text-xs font-semibold text-gray-600 mb-1.5 uppercase tracking-wider">Consultation Date</label>
+                      <label className="block text-xs font-semibold text-gray-600 mb-1.5 uppercase tracking-wider">
+                        {language === 'en' ? 'Consultation Date' : 'परामर्श की तारीख'}
+                      </label>
                       <div className="relative">
                         <input
                           type="date"
@@ -266,7 +316,9 @@ export default function AppointmentsSection({ initialCondition = '' }: Appointme
 
                     {/* Time Slot */}
                     <div>
-                      <label className="block text-xs font-semibold text-gray-600 mb-1.5 uppercase tracking-wider">Preferred Time Slot</label>
+                      <label className="block text-xs font-semibold text-gray-600 mb-1.5 uppercase tracking-wider">
+                        {language === 'en' ? 'Preferred Time Slot' : 'पसंदीदा समय स्लॉट'}
+                      </label>
                       <select
                         value={formData.timeSlot}
                         onChange={(e) => setFormData({ ...formData, timeSlot: e.target.value })}
@@ -274,7 +326,7 @@ export default function AppointmentsSection({ initialCondition = '' }: Appointme
                         required
                         disabled={bookingStatus === 'submitting'}
                       >
-                        <option value="">Select a time slot</option>
+                        <option value="">{language === 'en' ? 'Select a time slot' : 'समय का चयन करें'}</option>
                         {timeSlots.map((slot, idx) => (
                           <option key={idx} value={slot}>{slot}</option>
                         ))}
@@ -284,7 +336,9 @@ export default function AppointmentsSection({ initialCondition = '' }: Appointme
 
                   {/* Urgency */}
                   <div>
-                    <label className="block text-xs font-semibold text-gray-600 mb-2 uppercase tracking-wider">Clinical Urgency</label>
+                    <label className="block text-xs font-semibold text-gray-600 mb-2 uppercase tracking-wider">
+                      {language === 'en' ? 'Clinical Urgency' : 'उपचार की तात्कालिकता'}
+                    </label>
                     <div className="grid grid-cols-3 gap-3">
                       {(['routine', 'urgent', 'emergency'] as const).map((level) => (
                         <button
@@ -301,7 +355,11 @@ export default function AppointmentsSection({ initialCondition = '' }: Appointme
                               : 'bg-white border-gray-200 text-gray-500 hover:bg-gray-50'
                           }`}
                         >
-                          {level}
+                          {level === 'routine' 
+                            ? (language === 'en' ? 'routine' : 'सामान्य')
+                            : level === 'urgent'
+                            ? (language === 'en' ? 'urgent' : 'आवश्यक')
+                            : (language === 'en' ? 'emergency' : 'आपातकालीन')}
                         </button>
                       ))}
                     </div>
@@ -309,10 +367,14 @@ export default function AppointmentsSection({ initialCondition = '' }: Appointme
 
                   {/* Additional notes */}
                   <div>
-                    <label className="block text-xs font-semibold text-gray-600 mb-1.5 uppercase tracking-wider">Symptoms / Clinical Notes (Optional)</label>
+                    <label className="block text-xs font-semibold text-gray-600 mb-1.5 uppercase tracking-wider">
+                      {language === 'en' ? 'Symptoms / Clinical Notes (Optional)' : 'लक्षण / कोई अन्य जानकारी (वैकल्पिक)'}
+                    </label>
                     <textarea
                       rows={3}
-                      placeholder="Please briefly list any symptoms (e.g. chronic heartburn, stomach pain, jaundice signs, fatty liver diagnosis, or previous diagnostics)."
+                      placeholder={language === 'en' 
+                        ? "Please briefly list any symptoms (e.g. chronic heartburn, stomach pain, jaundice signs, fatty liver diagnosis, or previous diagnostics)."
+                        : "कृपया अपने लक्षणों का संक्षेप में विवरण दें (जैसे पेट दर्द, छाती में जलन, पीलिया, फैटी लिवर आदि)..."}
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                       className="w-full px-4 py-3 bg-gray-50 border border-gray-200 focus:border-soft-blue focus:bg-white rounded-xl text-sm transition-all focus:outline-none resize-none"
@@ -331,10 +393,10 @@ export default function AppointmentsSection({ initialCondition = '' }: Appointme
                     {bookingStatus === 'submitting' ? (
                       <>
                         <RefreshCw className="w-4 h-4 animate-spin" />
-                        <span>Triage Intake Processing...</span>
+                        <span>{language === 'en' ? 'Triage Intake Processing...' : 'प्रक्रिया जारी है...'}</span>
                       </>
                     ) : (
-                      <span>Schedule Priority Intake</span>
+                      <span>{language === 'en' ? 'Schedule Priority Intake' : 'प्राथमिकता समय बुक करें'}</span>
                     )}
                   </button>
                 </form>
@@ -345,46 +407,56 @@ export default function AppointmentsSection({ initialCondition = '' }: Appointme
                     <UserCheck className="w-8 h-8" />
                   </div>
                   <div className="space-y-2">
-                    <h3 className="font-display font-bold text-2xl text-premium-navy">Intake Scheduled Successfully</h3>
+                    <h3 className="font-display font-bold text-2xl text-premium-navy">
+                      {language === 'en' ? 'Intake Scheduled Successfully' : 'अपॉइंटमेंट सफलतापूर्वक तय हुआ!'}
+                    </h3>
                     <p className="font-sans text-xs text-gray-500 max-w-sm mx-auto">
-                      Thank you, <strong className="text-premium-navy">{successInfo?.patientName}</strong>. Your clinical file has been logged in Dr. Panwar's queue under ID <code className="bg-gray-100 px-1.5 py-0.5 rounded text-red-500 font-bold">{successInfo?.id}</code>.
+                      {language === 'en' 
+                        ? <>Thank you, <strong className="text-premium-navy">{successInfo?.patientName}</strong>. Your clinical file has been logged in Dr. Panwar's queue under ID <code className="bg-gray-100 px-1.5 py-0.5 rounded text-red-500 font-bold">{successInfo?.id}</code>.</>
+                        : <>धन्यवाद, <strong className="text-premium-navy">{successInfo?.patientName}</strong>। आपका चिकित्सकीय विवरण दर्ज कर लिया गया है। बुकिंग आईडी: <code className="bg-gray-100 px-1.5 py-0.5 rounded text-red-500 font-bold">{successInfo?.id}</code>.</>}
                     </p>
                   </div>
 
                   <div className="p-4 bg-[#FAFBFD] border border-gray-100 rounded-2xl w-full max-w-sm text-left space-y-2">
                     <div className="flex justify-between text-xs text-gray-500">
-                      <span>Condition Filed:</span>
+                      <span>{language === 'en' ? 'Condition Filed:' : 'चुनी गई समस्या:'}</span>
                       <strong className="text-premium-navy">{successInfo?.condition}</strong>
                     </div>
                     <div className="flex justify-between text-xs text-gray-500 border-t border-gray-100 pt-2">
-                      <span>Scheduled Date:</span>
+                      <span>{language === 'en' ? 'Scheduled Date:' : 'अपॉइंटमेंट तिथि:'}</span>
                       <strong className="text-premium-navy">{successInfo?.date}</strong>
                     </div>
                     <div className="flex justify-between text-xs text-gray-500 border-t border-gray-100 pt-2">
-                      <span>Time Window:</span>
+                      <span>{language === 'en' ? 'Time Window:' : 'समय स्लॉट:'}</span>
                       <strong className="text-premium-navy">{successInfo?.timeSlot}</strong>
                     </div>
                     <div className="flex justify-between text-xs text-gray-500 border-t border-gray-100 pt-2">
-                      <span>Urgency Tier:</span>
+                      <span>{language === 'en' ? 'Urgency Tier:' : 'श्रेणी:'}</span>
                       <span className={`font-bold uppercase text-[9px] px-2 py-0.5 rounded ${
                         successInfo?.urgency === 'routine'
                           ? 'bg-emerald-50 text-emerald-800'
                           : successInfo?.urgency === 'urgent'
                           ? 'bg-amber-50 text-amber-800'
                           : 'bg-red-50 text-red-800'
-                      }`}>{successInfo?.urgency}</span>
+                      }`}>{successInfo?.urgency === 'routine' 
+                        ? (language === 'en' ? 'routine' : 'सामान्य')
+                        : successInfo?.urgency === 'urgent'
+                        ? (language === 'en' ? 'urgent' : 'आवश्यक')
+                        : (language === 'en' ? 'emergency' : 'आपातकालीन')}</span>
                     </div>
                   </div>
 
                   <p className="font-sans text-[11px] text-gray-400">
-                    A clinical SMS confirmation has been dispatched. Our coordinator will contact you shortly.
+                    {language === 'en'
+                      ? 'A clinical SMS confirmation has been dispatched. Our coordinator will contact you shortly.'
+                      : 'अपॉइंटमेंट की पुष्टि का संदेश भेज दिया गया है। हमारी टीम जल्द ही आपसे संपर्क करेगी।'}
                   </p>
 
                   <button
                     onClick={() => setBookingStatus('idle')}
                     className="px-6 py-2.5 bg-gray-50 border border-gray-200 hover:bg-gray-100 text-gray-700 font-sans text-xs font-bold rounded-xl transition-all"
                   >
-                    Book Another Appointment
+                    {language === 'en' ? 'Book Another Appointment' : 'दूसरा अपॉइंटमेंट बुक करें'}
                   </button>
                 </div>
               )}

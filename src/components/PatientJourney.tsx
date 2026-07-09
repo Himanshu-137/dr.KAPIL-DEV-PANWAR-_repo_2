@@ -6,48 +6,61 @@
 import { motion } from 'motion/react';
 import { Calendar, Stethoscope, Compass, HeartPulse, Sparkles, Smile } from 'lucide-react';
 import { ScrollReveal, ScrollRevealItem } from './PremiumEffects';
+import { useLanguage } from '../context/LanguageContext';
 
 export default function PatientJourney() {
+  const { language } = useLanguage();
+
   const steps = [
     {
       number: '01',
-      title: 'Priority Intake & Scheduling',
+      title: language === 'en' ? 'Priority Intake & Scheduling' : 'अपॉइंटमेंट व शेड्यूलिंग',
       icon: Calendar,
-      desc: 'Seamlessly schedule your consultation online or request an immediate gastro callback. Our clinic concierge coordinates your records pre-visit.',
+      desc: language === 'en' 
+        ? 'Seamlessly schedule your consultation online or request an immediate gastro callback. Our clinic concierge coordinates your records pre-visit.'
+        : 'ऑनलाइन माध्यम से आसानी से अपना अपॉइंटमेंट बुक करें या तत्काल कॉल-बैक का अनुरोध करें। हमारे सहायक आने से पूर्व ही आपकी जानकारी व्यवस्थित करते हैं।',
       color: 'bg-blue-50 text-soft-blue',
-      badge: 'Step 1'
+      badge: language === 'en' ? 'Step 1' : 'चरण 1'
     },
     {
       number: '02',
-      title: 'Detailed Clinical Examination',
+      title: language === 'en' ? 'Detailed Clinical Examination' : 'विस्तृत शारीरिक जाँच',
       icon: Stethoscope,
-      desc: 'A calm, dedicated physical evaluation where Dr. Panwar conducts a rigorous clinical review of your gastrointestinal history and active symptoms.',
+      desc: language === 'en'
+        ? 'A calm, dedicated physical evaluation where Dr. Panwar conducts a rigorous clinical review of your gastrointestinal history and active symptoms.'
+        : 'शांतिपूर्ण वातावरण में डॉ. पंवार द्वारा आपके पेट, आंत और लिवर के इतिहास और लक्षणों की अत्यंत बारीकी से चिकित्सकीय जाँच की जाती है।',
       color: 'bg-amber-50 text-luxury-gold',
-      badge: 'Step 2'
+      badge: language === 'en' ? 'Step 2' : 'चरण 2'
     },
     {
       number: '03',
-      title: 'Advanced Diagnosis',
+      title: language === 'en' ? 'Advanced Diagnosis' : 'अत्याधुनिक रोग निदान (जाँच)',
       icon: Compass,
-      desc: 'If necessary, standard-setting procedures (HD Endoscopy, painless Colonoscopy, or non-invasive FibroScan) are administered under comfortable, sterile sedation.',
+      desc: language === 'en'
+        ? 'If necessary, standard-setting procedures (HD Endoscopy, painless Colonoscopy, or non-invasive FibroScan) are administered under comfortable, sterile sedation.'
+        : 'आवश्यकता होने पर, हमारे अत्याधुनिक लैब में आरामदायक बेहोशी व स्वच्छता प्रोटोकॉल के तहत दर्द रहित एंडोस्कोपी, कोलोनोस्कोपी या फाइब्रोस्कैन की जाती है।',
       color: 'bg-indigo-50 text-indigo-600',
-      badge: 'Step 3'
+      badge: language === 'en' ? 'Step 3' : 'चरण 3'
     },
     {
       number: '04',
-      title: 'Personalized Treatment Design',
+      title: language === 'en' ? 'Personalized Treatment Design' : 'व्यक्तिगत उपचार और डाइट चार्ट',
       icon: HeartPulse,
-      desc: 'Receive an evidence-based medical regimen paired with a customized digestive diet chart (low-FODMAP, liver healing, or colitis stabilization charts).',
+      desc: language === 'en'
+        ? 'Receive an evidence-based medical regimen paired with a customized digestive diet chart (low-FODMAP, liver healing, or colitis stabilization charts).'
+        : 'एक प्रामाणिक और वैज्ञानिक चिकित्सा पर्चे के साथ-साथ आपके रोग के अनुसार व्यक्तिगत पाचन आहार तालिका (लिवर हीलिंग, कोलाइटिस आहार आदि) प्राप्त करें।',
       color: 'bg-emerald-50 text-emerald-600',
-      badge: 'Step 4'
+      badge: language === 'en' ? 'Step 4' : 'चरण 4'
     },
     {
       number: '05',
-      title: 'Supervised Wellness & Re-evaluation',
+      title: language === 'en' ? 'Supervised Wellness & Re-evaluation' : 'सतत स्वास्थ्य और परामर्श',
       icon: Smile,
-      desc: 'Continuous virtual and clinical check-ins to monitor symptom recovery, adjust therapeutics, and maintain permanent digestive peace and health.',
+      desc: language === 'en'
+        ? 'Continuous virtual and clinical check-ins to monitor symptom recovery, adjust therapeutics, and maintain permanent digestive peace and health.'
+        : 'लक्षणों में सुधार की निरंतर निगरानी, दवाओं में आवश्यक बदलाव, और आपके पाचन तंत्र को जीवनभर स्वस्थ रखने के लिए निरंतर ऑनलाइन एवं ऑफलाइन डॉक्टर सहयोग।',
       color: 'bg-rose-50 text-rose-500',
-      badge: 'Step 5'
+      badge: language === 'en' ? 'Step 5' : 'चरण 5'
     }
   ];
 
@@ -61,13 +74,15 @@ export default function PatientJourney() {
         <ScrollReveal className="text-center max-w-2xl mx-auto mb-20 space-y-4">
           <div className="inline-flex items-center space-x-1.5 px-3 py-1 bg-blue-50 text-soft-blue text-xs font-semibold rounded-full uppercase tracking-wider animate-pulse-slow">
             <Sparkles className="w-3.5 h-3.5" />
-            <span>PATIENT-FIRST DESIGN</span>
+            <span>{language === 'en' ? 'PATIENT-FIRST DESIGN' : 'रोगी-प्रथम दृष्टिकोण'}</span>
           </div>
           <h2 className="font-display font-bold text-3xl sm:text-4xl text-premium-navy tracking-tight">
-            Your Journey To Complete Digestive Health
+            {language === 'en' ? 'Your Journey To Complete Digestive Health' : 'आपकी स्वस्थ होने की यात्रा'}
           </h2>
           <p className="font-sans text-gray-500 text-sm leading-relaxed">
-            Every patient pathway is optimized for absolute safety, clarity, and exceptional recovery. Here is what to expect.
+            {language === 'en' 
+              ? 'Every patient pathway is optimized for absolute safety, clarity, and exceptional recovery. Here is what to expect.'
+              : 'मरीजों के लिए प्रत्येक मार्ग अत्यंत सुरक्षा, स्पष्टता और उत्कृष्ट सुधार के लिए तैयार किया गया है।'}
           </p>
         </ScrollReveal>
 

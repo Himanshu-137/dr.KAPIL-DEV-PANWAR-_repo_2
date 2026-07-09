@@ -5,38 +5,57 @@
 
 import { Cpu, Zap, Activity, ShieldCheck, Microscope } from 'lucide-react';
 import { Card3DTilt, ScrollReveal, ScrollRevealItem } from './PremiumEffects';
+import { useLanguage } from '../context/LanguageContext';
 
 export default function TechnologySection() {
+  const { language } = useLanguage();
+
   const techs = [
     {
-      title: 'Narrow Band Imaging (NBI)',
-      sub: 'Early Mucosal Cancer Detection',
-      desc: 'An advanced optical filter technology that significantly improves the visibility of blood vessels and superficial mucosal structures, assisting in the early detection of esophageal and colorectal tumors.',
-      benefit: 'Reduces biopsy errors by highlighting microvascular structures.',
+      title: language === 'en' ? 'Narrow Band Imaging (NBI)' : 'नैरो बैंड इमेजिंग (NBI)',
+      sub: language === 'en' ? 'Early Mucosal Cancer Detection' : 'शुरुआती कैंसर का सटीक पता लगाना',
+      desc: language === 'en'
+        ? 'An advanced optical filter technology that significantly improves the visibility of blood vessels and superficial mucosal structures, assisting in the early detection of esophageal and colorectal tumors.'
+        : 'एक उन्नत ऑप्टिकल फिल्टर तकनीक जो रक्त वाहिकाओं और पेट की भीतरी परत को स्पष्ट रूप से दिखाती है, जिससे भोजन नली व आंतों के शुरुआती कैंसर का पता लगाने में मदद मिलती है।',
+      benefit: language === 'en' 
+        ? 'Reduces biopsy errors by highlighting microvascular structures.'
+        : 'माइक्रोवैस्कुलर संरचनाओं को उजागर करके बायोप्सी की त्रुटियों को कम करता है।',
       icon: Microscope,
       color: 'bg-teal-50 text-teal-600 border-teal-100'
     },
     {
-      title: 'Non-Invasive Liver FibroScan',
-      sub: 'Painless Shear-Wave Elastography',
-      desc: 'The gold standard for assessing liver health without a physical needle biopsy. Measures shear-wave velocity to instantly calculate liver stiffness, scarring, and fat percentage (steatosis).',
-      benefit: 'Takes only 5 minutes in-clinic with zero recovery time.',
+      title: language === 'en' ? 'Non-Invasive Liver FibroScan' : 'नॉन-इनवेसिव लिवर फाइब्रोस्कैन',
+      sub: language === 'en' ? 'Painless Shear-Wave Elastography' : 'बिना दर्द के फाइब्रोस्कैन तकनीक',
+      desc: language === 'en'
+        ? 'The gold standard for assessing liver health without a physical needle biopsy. Measures shear-wave velocity to instantly calculate liver stiffness, scarring, and fat percentage (steatosis).'
+        : 'सुई की चुभन (बायोप्सी) के बिना लिवर स्वास्थ्य के मूल्यांकन के लिए वैश्विक मानक। यह लिवर की कठोरता, सूजन और फैट प्रतिशत की तुरंत जाँच करता है।',
+      benefit: language === 'en'
+        ? 'Takes only 5 minutes in-clinic with zero recovery time.'
+        : 'बिना किसी दर्द या आराम की आवश्यकता के, क्लिनिक में केवल 5 मिनट का समय लगता है।',
       icon: Activity,
       color: 'bg-blue-50 text-soft-blue border-blue-100'
     },
     {
-      title: 'HD Video Endoscopes & Colonoscopes',
-      sub: 'Crisp 1080p Mucosal Visualizer',
-      desc: 'Advanced medical imaging systems equipped with high-performance CCD sensors that transmit ultra-high-definition, clear-focus video feeds, leaving no lesion or polyp undetected.',
-      benefit: 'Increases Adenoma Detection Rate (ADR) by 40%.',
+      title: language === 'en' ? 'HD Video Endoscopes & Colonoscopes' : 'एचडी वीडियो एंडोस्कोप और कोलोनोस्कोप',
+      sub: language === 'en' ? 'Crisp 1080p Mucosal Visualizer' : 'स्पष्ट 1080p अंदरूनी जाँच',
+      desc: language === 'en'
+        ? 'Advanced medical imaging systems equipped with high-performance CCD sensors that transmit ultra-high-definition, clear-focus video feeds, leaving no lesion or polyp undetected.'
+        : 'उच्च प्रदर्शन वाले सेंसरों से लैस उन्नत मेडिकल इमेजिंग सिस्टम जो पेट और आंतों का अत्यंत स्पष्ट वीडियो दिखाते हैं, जिससे कोई भी छाला या गांठ छिपी नहीं रहती।',
+      benefit: language === 'en'
+        ? 'Increases Adenoma Detection Rate (ADR) by 40%.'
+        : 'पॉलीप्स व अन्य गांठों के सटीक पहचान की दर को 40% तक बढ़ाता है।',
       icon: Cpu,
       color: 'bg-indigo-50 text-indigo-600 border-indigo-100'
     },
     {
-      title: 'Smart CO2 Insufflation Systems',
-      sub: '95% Less Post-Procedure Bloating',
-      desc: 'Replaces traditional room-air insufflation with carbon dioxide gas during colonoscopies. CO2 is absorbed by the body 150 times faster than air, eliminating post-procedural cramping.',
-      benefit: 'Delivers a highly comfortable and rapid recovery.',
+      title: language === 'en' ? 'Smart CO2 Insufflation Systems' : 'स्मार्ट CO2 इंसफ्लेशन सिस्टम',
+      sub: language === 'en' ? '95% Less Post-Procedure Bloating' : 'जाँच के बाद 95% कम गैस या पेट फूलना',
+      desc: language === 'en'
+        ? 'Replaces traditional room-air insufflation with carbon dioxide gas during colonoscopies. CO2 is absorbed by the body 150 times faster than air, eliminating post-procedural cramping.'
+        : 'कोलोनोस्कोपी के दौरान सामान्य हवा के स्थान पर कार्बन डाइऑक्साइड गैस का उपयोग किया जाता है। CO2 हवा की तुलना में 150 गुना तेजी से शरीर में अवशोषित होकर जाँच के बाद का दर्द मिटाती है।',
+      benefit: language === 'en'
+        ? 'Delivers a highly comfortable and rapid recovery.'
+        : 'मरीज को जाँच के तुरंत बाद अत्यधिक आरामदायक और त्वरित सुधार प्रदान करता है।',
       icon: Zap,
       color: 'bg-amber-50 text-luxury-gold border-amber-100'
     }
@@ -52,13 +71,15 @@ export default function TechnologySection() {
         <ScrollReveal className="text-center max-w-3xl mx-auto mb-16 space-y-4">
           <div className="inline-flex items-center space-x-1.5 px-3 py-1 bg-blue-50 text-soft-blue text-xs font-semibold rounded-full uppercase tracking-wider animate-pulse-slow">
             <Cpu className="w-3.5 h-3.5 text-soft-blue" />
-            <span>Advanced Clinical Tech</span>
+            <span>{language === 'en' ? 'Advanced Clinical Tech' : 'अत्याधुनिक क्लिनिक तकनीक'}</span>
           </div>
           <h2 className="font-display font-bold text-3xl sm:text-4xl text-premium-navy tracking-tight">
-            Advanced Clinical Technologies in Muzaffarnagar
+            {language === 'en' ? 'Advanced Clinical Technologies in Muzaffarnagar' : 'मुजफ्फरनगर में अत्याधुनिक चिकित्सकीय तकनीक'}
           </h2>
           <p className="font-sans text-gray-500 text-sm sm:text-base leading-relaxed">
-            We invest in international-grade diagnostics platforms to guarantee clinical precision, maximum patient comfort, and early cancer prevention.
+            {language === 'en'
+              ? 'We invest in international-grade diagnostics platforms to guarantee clinical precision, maximum patient comfort, and early cancer prevention.'
+              : 'हम नैदानिक सटीकता, अधिकतम रोगी आराम और कैंसर की शुरुआती रोकथाम की गारंटी के लिए अंतरराष्ट्रीय स्तर के नैदानिक उपकरणों का उपयोग करते हैं।'}
           </p>
         </ScrollReveal>
 
@@ -76,7 +97,7 @@ export default function TechnologySection() {
                         <tech.icon className="w-6 h-6" />
                       </div>
                       <span className="text-[10px] uppercase font-bold text-gray-400 tracking-wider">
-                        Advanced standard
+                        {language === 'en' ? 'Advanced standard' : 'विश्व स्तरीय मानक'}
                       </span>
                     </div>
 
@@ -96,7 +117,7 @@ export default function TechnologySection() {
                   {/* Benefit footer highlight */}
                   <div className="mt-6 pt-4 border-t border-slate-100 flex items-center space-x-2.5 text-xs text-[#0F172A] font-semibold bg-[#F9FCFF] p-3 rounded-xl border border-blue-50">
                     <ShieldCheck className="w-4 h-4 text-emerald-500 flex-shrink-0" />
-                    <span>Clinical Impact: {tech.benefit}</span>
+                    <span>{language === 'en' ? `Clinical Impact: ${tech.benefit}` : `चिकित्सकीय प्रभाव: ${tech.benefit}`}</span>
                   </div>
                 </div>
               </Card3DTilt>

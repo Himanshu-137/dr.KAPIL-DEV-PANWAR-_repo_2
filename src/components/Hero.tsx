@@ -67,7 +67,7 @@ export default function Hero({ onOpenBooking, onOpenEmergency, onNavigate }: Her
   };
 
   return (
-    <section id="home" className="relative min-h-[95vh] pt-32 pb-20 lg:pt-36 lg:pb-24 overflow-hidden flex items-center bg-white">
+    <section id="home" className="relative min-h-[95vh] pt-24 pb-12 lg:pt-36 lg:pb-24 overflow-hidden flex items-center bg-white">
       {/* Luxury Background Image with Slow Zoom-Out */}
       <div id="hero-bg-container" className="absolute inset-0 z-0 overflow-hidden">
         <motion.div
@@ -88,19 +88,19 @@ export default function Hero({ onOpenBooking, onOpenEmergency, onNavigate }: Her
         <div id="hero-white-glow" className="absolute bottom-1/3 right-1/4 translate-x-1/2 translate-y-1/2 w-[400px] h-[400px] bg-blue-50/5 rounded-full blur-[100px] pointer-events-none" />
       </div>
 
-      <div id="hero-content-wrapper" className="w-[92%] max-w-[1720px] mx-auto relative z-10">
-        <div id="hero-grid" className="flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-16">
+      <div id="hero-content-wrapper" className="w-full max-w-full px-4 sm:px-8 lg:px-16 xl:px-24 mx-auto relative z-10">
+        <div id="hero-grid" className="flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-16 w-full">
           {/* Text Left (At Left Corner) wrapped in a premium glass container for extreme clarity and symmetry */}
           <motion.div
             id="hero-text-block"
-            className="w-full lg:max-w-[580px] xl:max-w-[640px] space-y-6 sm:space-y-8 text-left bg-white/60 backdrop-blur-sm p-5 xs:p-6 sm:p-10 rounded-[24px] sm:rounded-[32px] border border-white/80 shadow-[0_20px_40px_-10px_rgba(15,23,42,0.04)]"
+            className="w-full lg:max-w-[580px] xl:max-w-[640px] space-y-6 sm:space-y-8 text-left bg-white/30 backdrop-blur-[3px] p-5 xs:p-6 sm:p-10 rounded-[24px] sm:rounded-[32px] border border-white/40 shadow-[0_20px_40px_-10px_rgba(15,23,42,0.02)]"
             variants={containerVariants}
             initial="hidden"
             animate="visible"
           >
             <motion.div
               id="hero-badge"
-              className="inline-flex items-center space-x-2 px-3 sm:px-4 py-1.5 sm:py-2 bg-blue-50 border border-blue-100 rounded-full shadow-sm"
+              className="inline-flex items-center space-x-2 px-3 sm:px-4 py-1.5 sm:py-2 bg-blue-50/80 border border-blue-100 rounded-full shadow-sm"
               variants={itemVariants}
             >
               <span className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-blue-500 animate-pulse"></span>
@@ -120,7 +120,7 @@ export default function Hero({ onOpenBooking, onOpenEmergency, onNavigate }: Her
               </h1>
               <motion.p
                 id="hero-description"
-                className="font-sans text-sm sm:text-base md:text-lg text-slate-600 max-w-2xl leading-relaxed pt-1 sm:pt-2"
+                className="font-sans text-sm sm:text-base md:text-lg text-slate-700 max-w-2xl leading-relaxed pt-1 sm:pt-2 font-medium"
                 variants={itemVariants}
               >
                 {language === 'en' ? (
@@ -160,7 +160,7 @@ export default function Hero({ onOpenBooking, onOpenEmergency, onNavigate }: Her
                 onClick={handleWhatsApp}
                 whileHover={{ scale: 1.03 }}
                 whileTap={{ scale: 0.97 }}
-                className="group w-full sm:w-auto flex items-center justify-center space-x-2 px-5 sm:px-7 py-3.5 sm:py-4 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200/60 font-sans text-sm sm:text-base font-semibold rounded-[12px] sm:rounded-[16px] transition-all duration-300 cursor-pointer"
+                className="group w-full sm:w-auto flex items-center justify-center space-x-2 px-5 sm:px-7 py-3.5 sm:py-4 bg-emerald-50/90 hover:bg-emerald-100 text-emerald-700 border border-emerald-200/60 font-sans text-sm sm:text-base font-semibold rounded-[12px] sm:rounded-[16px] transition-all duration-300 cursor-pointer"
                 style={{
                   boxShadow: '0 10px 30px rgba(16,185,129,0.06)'
                 }}
@@ -174,7 +174,7 @@ export default function Hero({ onOpenBooking, onOpenEmergency, onNavigate }: Her
                 onClick={handleCallNow}
                 whileHover={{ scale: 1.03 }}
                 whileTap={{ scale: 0.97 }}
-                className="group w-full sm:w-auto flex items-center justify-center space-x-2 px-5 sm:px-7 py-3.5 sm:py-4 bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 font-sans text-sm sm:text-base font-semibold rounded-[12px] sm:rounded-[16px] transition-all duration-300 cursor-pointer backdrop-blur-sm"
+                className="group w-full sm:w-auto flex items-center justify-center space-x-2 px-5 sm:px-7 py-3.5 sm:py-4 bg-slate-50/90 hover:bg-slate-100 border border-slate-200 text-slate-700 font-sans text-sm sm:text-base font-semibold rounded-[12px] sm:rounded-[16px] transition-all duration-300 cursor-pointer backdrop-blur-sm"
                 style={{
                   boxShadow: '0 10px 30px rgba(20,40,90,.03)'
                 }}
@@ -190,15 +190,15 @@ export default function Hero({ onOpenBooking, onOpenEmergency, onNavigate }: Her
               className="flex flex-wrap items-center justify-start gap-x-4 gap-y-3 sm:gap-6 pt-5 sm:pt-6 border-t border-slate-150 max-w-xl"
               variants={itemVariants}
             >
-              <div className="flex items-center space-x-1.5 text-[11px] sm:text-xs text-slate-600">
+              <div className="flex items-center space-x-1.5 text-[11px] sm:text-xs text-slate-700 font-medium">
                 <ShieldCheck className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-600" />
                 <span>{t('nmcBadge')}</span>
               </div>
-              <div className="flex items-center space-x-1.5 text-[11px] sm:text-xs text-slate-600">
+              <div className="flex items-center space-x-1.5 text-[11px] sm:text-xs text-slate-700 font-medium">
                 <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-600" />
                 <span>{t('labBadge')}</span>
               </div>
-              <div className="flex items-center space-x-1.5 text-[11px] sm:text-xs text-slate-600">
+              <div className="flex items-center space-x-1.5 text-[11px] sm:text-xs text-slate-700 font-medium">
                 <Star className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-amber-500 fill-amber-500" />
                 <span>{t('hipaaBadge')}</span>
               </div>
@@ -225,13 +225,13 @@ export default function Hero({ onOpenBooking, onOpenEmergency, onNavigate }: Her
                   scale: { duration: 1.0, ease: [0.16, 1, 0.3, 1], delay: 0.2 },
                   y: { repeat: Infinity, duration: 6, ease: "easeInOut" }
                 }}
-                className="relative w-full bg-white/30 backdrop-blur-xl rounded-[24px] sm:rounded-[32px] p-4 sm:p-6 border border-white/50 overflow-hidden shadow-[0_20px_50px_rgba(15,23,42,0.06)]"
+                className="relative w-full bg-white/20 backdrop-blur-[6px] rounded-[24px] sm:rounded-[32px] p-4 sm:p-6 border border-white/30 overflow-hidden shadow-[0_20px_50px_rgba(15,23,42,0.03)]"
                 style={{
                   transition: 'border-color 400ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 400ms cubic-bezier(0.22, 1, 0.36, 1)'
                 }}
                 whileHover={{
-                  boxShadow: '0 30px 60px rgba(15,23,42,0.1)',
-                  borderColor: 'rgba(255,255,255,0.8)'
+                  boxShadow: '0 30px 60px rgba(15,23,42,0.08)',
+                  borderColor: 'rgba(255,255,255,0.6)'
                 }}
               >
                 {/* Doctor Spotlight Image Banner */}
@@ -269,14 +269,14 @@ export default function Hero({ onOpenBooking, onOpenEmergency, onNavigate }: Her
                       {profile.experience} {language === 'en' ? 'Exp' : 'अनुभव'}
                     </span>
                   </div>
-                  <p className="text-xs text-slate-700 line-clamp-3 font-sans leading-relaxed">
+                  <p className="text-xs text-slate-800 line-clamp-3 font-sans leading-relaxed">
                     {language === 'en' ? profile.bio : t('drBio')}
                   </p>
 
                   {/* Micro Procedures badges */}
                   <div id="doctor-procedures-badges" className="pt-1 flex flex-wrap gap-1.5">
                     {translatedProcs.map((proc) => (
-                      <span key={proc} className="text-[10px] font-semibold text-slate-700 bg-white/40 px-2.5 py-1 rounded-lg border border-white/40">
+                      <span key={proc} className="text-[10px] font-semibold text-slate-800 bg-white/40 px-2.5 py-1 rounded-lg border border-white/40">
                         {proc}
                       </span>
                     ))}

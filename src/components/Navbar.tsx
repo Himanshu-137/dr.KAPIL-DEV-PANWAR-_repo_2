@@ -178,7 +178,7 @@ export default function Navbar({
               <div className="hidden lg:flex items-center space-x-2 px-3 py-1 bg-blue-50 border border-blue-100 rounded-full">
                 <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
                 <span className="font-sans text-xs font-semibold text-blue-800 uppercase tracking-wider">
-                  Clinician Dashboard Mode
+                  {language === 'en' ? 'Clinician Dashboard Mode' : 'क्लीनिशियन डैशबोर्ड मोड'}
                 </span>
               </div>
             )}
@@ -192,7 +192,7 @@ export default function Navbar({
                   className="group flex items-center space-x-1.5 px-4.5 py-2 text-sm font-semibold text-[#2563EB] bg-white border border-[#2563EB]/30 hover:border-[#2563EB] hover:bg-[#2563EB]/5 rounded-[16px] transition-all duration-300 hover:scale-[1.03] active:scale-[0.97]"
                 >
                   <Globe className="w-4 h-4 text-[#2563EB] transition-transform duration-300 group-hover:rotate-12" />
-                  <span>{t('exitAdmin')}</span>
+                  <span>{language === 'en' ? 'Exit Admin' : 'बाहर निकलें'}</span>
                 </button>
               ) : (
                 <button
@@ -200,7 +200,7 @@ export default function Navbar({
                   className="group flex items-center space-x-1.5 px-4.5 py-2 text-sm font-semibold text-[#2563EB] bg-white border border-[#2563EB]/30 hover:border-[#2563EB] hover:bg-[#2563EB]/5 rounded-[16px] transition-all duration-300 hover:scale-[1.03] active:scale-[0.97]"
                 >
                   <Shield className="w-4 h-4 text-[#2563EB] transition-transform duration-300 group-hover:rotate-12" />
-                  <span>{t('adminDesk')}</span>
+                  <span>{language === 'en' ? 'Admin Desk' : 'एडमिन डेस्क'}</span>
                 </button>
               )}
 
@@ -209,7 +209,7 @@ export default function Navbar({
                 className="flex items-center space-x-1 px-3.5 py-2 text-xs font-semibold text-red-600 bg-red-50 hover:bg-red-100 rounded-[12px] transition-all duration-300 hover:scale-[1.03] active:scale-[0.97]"
               >
                 <AlertTriangle className="w-3.5 h-3.5" />
-                <span>{t('erHotline')}</span>
+                <span>{language === 'en' ? 'ER Hotline' : 'आपातकालीन'}</span>
               </button>
 
               <button
@@ -220,7 +220,7 @@ export default function Navbar({
                 }}
               >
                 <Calendar className="w-4 h-4 transition-transform duration-300 group-hover:rotate-12" />
-                <span>{t('scheduleConsultation')}</span>
+                <span>{language === 'en' ? 'Book Appointment' : 'परामर्श बुक करें'}</span>
               </button>
             </div>
 
@@ -230,7 +230,7 @@ export default function Navbar({
                 onClick={onOpenBooking}
                 className="px-3.5 py-2 bg-gradient-to-r from-premium-navy to-soft-blue text-white rounded-lg text-xs font-semibold"
               >
-                Book
+                {language === 'en' ? 'Book' : 'बुक करें'}
               </button>
               <button
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
@@ -321,11 +321,15 @@ export default function Navbar({
                     className="p-4 bg-gradient-to-br from-blue-50/60 to-indigo-50/40 border border-blue-100 rounded-2xl flex items-center space-x-3.5 shadow-sm"
                   >
                     <div className="p-3 bg-blue-500 text-white rounded-xl shadow-md animate-pulse">
-                      <Activity className="w-5 h-5" />
+                       <Activity className="w-5 h-5" />
                     </div>
                     <div>
-                      <h4 className="font-display font-bold text-sm text-blue-900">Clinician Portal Live</h4>
-                      <p className="font-sans text-xs text-blue-700/80 mt-0.5">Secure dashboard environment</p>
+                      <h4 className="font-display font-bold text-sm text-blue-900">
+                        {language === 'en' ? 'Clinician Portal Live' : 'क्लीनिशियन पोर्टल चालू है'}
+                      </h4>
+                      <p className="font-sans text-xs text-blue-700/80 mt-0.5">
+                        {language === 'en' ? 'Secure dashboard environment' : 'सुरक्षित डैशबोर्ड वातावरण'}
+                      </p>
                     </div>
                   </motion.div>
                 )}
@@ -346,8 +350,12 @@ export default function Navbar({
                           <Globe className="w-4 h-4" />
                         </div>
                         <div className="text-left">
-                          <span className="block text-sm font-bold text-gray-800">Exit Admin Portal</span>
-                          <span className="block text-[10px] text-gray-500 font-normal mt-0.5">Return to public website view</span>
+                          <span className="block text-sm font-bold text-gray-800">
+                            {language === 'en' ? 'Exit Admin Portal' : 'एडमिन पोर्टल से बाहर निकलें'}
+                          </span>
+                          <span className="block text-[10px] text-gray-500 font-normal mt-0.5">
+                            {language === 'en' ? 'Return to public website view' : 'सार्वजनिक वेबसाइट दृश्य पर वापस लौटें'}
+                          </span>
                         </div>
                       </div>
                       <ChevronRight className="w-4 h-4 text-gray-400" />
@@ -366,8 +374,12 @@ export default function Navbar({
                           <Shield className="w-4 h-4" />
                         </div>
                         <div className="text-left">
-                          <span className="block text-sm font-bold text-premium-navy">Clinician Admin Desk</span>
-                          <span className="block text-[10px] text-gray-500 font-normal mt-0.5">Manage appointments, logs, and blog articles</span>
+                          <span className="block text-sm font-bold text-premium-navy">
+                            {language === 'en' ? 'Clinician Admin Desk' : 'क्लीनिशियन एडमिन डेस्क'}
+                          </span>
+                          <span className="block text-[10px] text-gray-500 font-normal mt-0.5">
+                            {language === 'en' ? 'Manage appointments, logs, and blog articles' : 'अपॉइंटमेंट, लॉग और ब्लॉग लेखों को प्रबंधित करें'}
+                          </span>
                         </div>
                       </div>
                       <ChevronRight className="w-4 h-4 text-gray-400" />
@@ -391,8 +403,12 @@ export default function Navbar({
                         <AlertTriangle className="w-4 h-4" />
                       </div>
                       <div className="text-left">
-                        <span className="block text-sm font-bold text-red-700">Emergency Guidelines</span>
-                        <span className="block text-[10px] text-red-500/80 font-normal mt-0.5">24/7 critical gastrointestinal care hotline</span>
+                        <span className="block text-sm font-bold text-red-700">
+                          {language === 'en' ? 'Emergency Guidelines' : 'आपातकालीन निर्देश'}
+                        </span>
+                        <span className="block text-[10px] text-red-500/80 font-normal mt-0.5">
+                          {language === 'en' ? '24/7 critical gastrointestinal care hotline' : '24/7 पेट एवं लिवर से संबंधित तत्काल आपातकालीन सेवा'}
+                        </span>
                       </div>
                     </div>
                     <ChevronRight className="w-4 h-4 text-red-400" />
@@ -423,20 +439,24 @@ export default function Navbar({
               <div className="w-12 h-12 bg-blue-50 text-premium-navy rounded-2xl flex items-center justify-center mx-auto mb-3">
                 <LayoutDashboard className="w-6 h-6 text-soft-blue" />
               </div>
-              <h3 className="font-display font-bold text-xl text-premium-navy">Clinician Admin Gate</h3>
+              <h3 className="font-display font-bold text-xl text-premium-navy">
+                {language === 'en' ? 'Clinician Admin Gate' : 'क्लीनिशियन एडमिन गेट'}
+              </h3>
               <p className="font-sans text-xs text-gray-500 mt-1">
-                Enter your security key to access patient, blog, and appointment management systems.
+                {language === 'en' 
+                  ? 'Enter your security key to access patient, blog, and appointment management systems.'
+                  : 'मरीजों, ब्लॉग और अपॉइंटमेंट प्रणालियों को प्रबंधित करने के लिए अपनी सुरक्षा पासकी दर्ज करें।'}
               </p>
             </div>
 
             <form onSubmit={handleAdminLogin} className="space-y-4">
               <div>
                 <label className="block text-xs font-semibold text-gray-600 uppercase tracking-wider mb-2">
-                  Security Passkey
+                  {language === 'en' ? 'Security Passkey' : 'सुरक्षा पासकी'}
                 </label>
                 <input
                   type="password"
-                  placeholder="Enter Passcode (e.g. doctor or admin123)"
+                  placeholder={language === 'en' ? "Enter Passcode (e.g. doctor)" : "पासकोड दर्ज करें (उदा. doctor)"}
                   value={adminPassword}
                   onChange={(e) => {
                     setAdminPassword(e.target.value);
@@ -449,7 +469,7 @@ export default function Navbar({
 
               {loginError && (
                 <div className="p-3 bg-red-50 text-red-600 text-xs font-medium rounded-xl">
-                  {loginError}
+                  {language === 'en' ? 'Invalid medical credentials. Please try again.' : 'अमान्य चिकित्सा क्रेडेंशियल्स। कृपया पुन: प्रयास करें।'}
                 </div>
               )}
 
@@ -458,13 +478,13 @@ export default function Navbar({
                   type="submit"
                   className="w-full py-3 bg-gradient-to-r from-premium-navy to-soft-blue hover:shadow-lg hover:shadow-soft-blue/20 text-white font-sans font-semibold text-sm rounded-xl transition-all"
                 >
-                  Verify Credentials
+                  {language === 'en' ? 'Verify Credentials' : 'सत्यापित करें'}
                 </button>
               </div>
 
               <div className="text-center">
                 <span className="font-sans text-[10px] text-gray-400">
-                  Demo Credentials: <strong className="text-gray-600">doctor</strong> or <strong className="text-gray-600">admin123</strong>
+                  {language === 'en' ? 'Demo Credentials:' : 'प्रदर्शन क्रेडेंशियल्स:'} <strong className="text-gray-600">doctor</strong> {language === 'en' ? 'or' : 'या'} <strong className="text-gray-600">admin123</strong>
                 </span>
               </div>
             </form>

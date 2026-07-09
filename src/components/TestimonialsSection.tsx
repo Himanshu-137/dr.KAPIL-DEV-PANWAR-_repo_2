@@ -9,8 +9,10 @@ import { Star, MessageSquareCode, ShieldCheck, Plus, CheckCircle, X, ThumbsUp } 
 import { db } from '../data/mockDatabase';
 import { Testimonial } from '../types';
 import { Card3DTilt, ScrollReveal, ScrollRevealItem } from './PremiumEffects';
+import { useLanguage } from '../context/LanguageContext';
 
 export default function TestimonialsSection() {
+  const { language } = useLanguage();
   const [testimonials, setTestimonials] = useState<Testimonial[]>(
     db.getTestimonials().filter((t) => t.approved)
   );
@@ -25,7 +27,7 @@ export default function TestimonialsSection() {
 
   const [submitSuccess, setSubmitSuccess] = useState(false);
 
-  const conditions = [
+  const conditionsEn = [
     'Chronic GERD & Acid Reflux',
     'Ulcerative Colitis (IBD)',
     'Fatty Liver / Liver Reversal',
@@ -35,6 +37,50 @@ export default function TestimonialsSection() {
     'Therapeutic Endoscopy',
     'General Abdominal Pain relief'
   ];
+
+  const conditionsHi = [
+    'गंभीर जीईआरडी व एसिड रिफ्लक्स',
+    'अल्सरेटिव कोलाइटिस (IBD)',
+    'फैटी लिवर का उपचार और नियंत्रण',
+    'इरिटेबल बॉवेल सिंड्रोम (IBS)',
+    'पेट के अल्सर का इलाज',
+    'कोलोनोस्कोपी जाँच',
+    'एंडोस्कोपी उपचार प्रक्रियाएँ',
+    'पेट दर्द और गैस की समस्या से राहत'
+  ];
+
+  const conditions = language === 'en' ? conditionsEn : conditionsHi;
+
+  const translateFeedback = (t: Testimonial) => {
+    if (language === 'en') return t;
+    const hiMap: Record<string, { text: string; conditionTreated: string }> = {
+      't1': {
+        text: 'मैं 5 साल से अधिक समय से गंभीर एसिडिटी और गैस की समस्या से परेशान था और रोज दवाएं खा रहा था। डॉ. पंवार ने एंडोस्कोपी कर मेरी बीमारी का सटीक इलाज शुरू किया। 2 महीने में ही मेरी दवाएं बंद हो गईं और अब मुझे सीने में जलन नहीं होती। उत्कृष्ट चिकित्सक!',
+        conditionTreated: 'गंभीर जीईआरडी व एसिडिटी'
+      },
+      't2': {
+        text: 'डॉ. कपिल देव पंवार से मिलना मेरे जीवन का एक महत्वपूर्ण मोड़ था। मैं अल्सरेटिव कोलाइटिस के दर्दनाक दौर और वजन घटने से जूझ रही थी। उनकी अत्यधिक पेशेवर, शांत कार्यशैली और उन्नत चिकित्सा योजना ने मेरे रोग को पूरी तरह नियंत्रित कर दिया। क्लिनिक बहुत साफ है और सभी स्टाफ आदरपूर्वक व्यवहार करते हैं।',
+        conditionTreated: 'अल्सरेटिव कोलाइटिस (IBD)'
+      },
+      't3': {
+        text: 'डॉ. पंवार की सटीक नैदानिक जांच का कोई मुकाबला नहीं है। उन्होंने लिवर में शुरुआती क्षति का पता लगाने के लिए उन्नत फाइब्रोस्कैन का उपयोग किया। उनकी संरचित जीवन शैली और चिकित्सकीय मार्गदर्शन के कारण, मेरे लिवर एंजाइम अब बिल्कुल सामान्य हो गए हैं और अल्ट्रासाउंड में लिवर की चर्बी में उल्लेखनीय सुधार आया है।',
+        conditionTreated: 'फैटी लिवर और लिवर सिरोसिस की रोकथाम'
+      },
+      't4': {
+        text: 'पेट की किसी भी समस्या के लिए सबसे उत्तम क्लिनिक! मुझे सालों से पेट फूलने और बेचैनी की समस्या थी। डॉ. पंवार ने मेरे खान-पान की आदतों को समझने में समय बिताया और चुनिंदा दवाओं के साथ व्यक्तिगत कम-FODMAP आहार योजना तैयार की। मुझे अब बहुत आराम है।',
+        conditionTreated: 'इरिटेबल बॉवेल सिंड्रोम (IBS)'
+      }
+    };
+    const translated = hiMap[t.id];
+    if (translated) {
+      return {
+        ...t,
+        text: translated.text,
+        conditionTreated: translated.conditionTreated
+      };
+    }
+    return t;
+  };
 
   const handleFeedbackSubmit = (e: FormEvent) => {
     e.preventDefault();
@@ -56,7 +102,7 @@ export default function TestimonialsSection() {
       setSubmitSuccess(false);
       setNewFeedback({
         patientName: '',
-        conditionTreated: 'Chronic GERD & Acid Reflux',
+        conditionTreated: language === 'en' ? 'Chronic GERD & Acid Reflux' : 'गंभीर जीईआरडी व एसिड रिफ्लक्स',
         rating: 5,
         text: '',
       });
@@ -74,13 +120,15 @@ export default function TestimonialsSection() {
           <div className="lg:col-span-8 space-y-4 text-center lg:text-left">
             <div className="inline-flex items-center space-x-1.5 px-3 py-1 bg-blue-50 text-soft-blue text-xs font-semibold rounded-full uppercase tracking-wider">
               <MessageSquareCode className="w-3.5 h-3.5" />
-              <span>Patient Success Stories</span>
+              <span>{language === 'en' ? 'Patient Success Stories' : 'मरीजों की सफलता की कहानियाँ'}</span>
             </div>
             <h2 className="font-display font-bold text-3xl sm:text-4xl text-premium-navy tracking-tight">
-              Real Stories of Recovered Lives & Permanent Comfort
+              {language === 'en' ? 'Real Stories of Recovered Lives & Permanent Comfort' : 'स्वस्थ हुए मरीजों के अनुभव और उनकी आपबीती'}
             </h2>
             <p className="font-sans text-gray-500 text-sm sm:text-base leading-relaxed">
-              Discover verified reviews from local patients who found digestive comfort under Dr. Kapil Dev Panwar’s clinical expertise.
+              {language === 'en'
+                ? 'Discover verified reviews from local patients who found digestive comfort under Dr. Kapil Dev Panwar’s clinical expertise.'
+                : 'मुजफ्फरनगर और आसपास के क्षेत्रों के मरीजों से प्राप्त वास्तविक और सत्यापित समीक्षाएँ यहाँ पढ़ें।'}
             </p>
           </div>
 
@@ -97,10 +145,10 @@ export default function TestimonialsSection() {
             </div>
             <div>
               <span className="text-xs font-bold text-premium-navy block">
-                Google Reviews Verified
+                {language === 'en' ? 'Google Reviews Verified' : 'गूगल समीक्षाएं (सत्यापित)'}
               </span>
               <span className="text-[10px] text-gray-400 block mt-0.5">
-                Based on 1,200+ local clinical testimonials
+                {language === 'en' ? 'Based on 1,200+ local clinical testimonials' : '१,२००+ स्थानीय क्लिनिकल अनुभवों के आधार पर'}
               </span>
             </div>
             <button
@@ -108,7 +156,7 @@ export default function TestimonialsSection() {
               className="mt-2 flex items-center space-x-1.5 px-4 py-2 bg-gradient-to-r from-[#1D4ED8] to-[#3B82F6] hover:from-[#1e40af] hover:to-[#2563eb] text-white text-xs font-semibold rounded-xl transition-all shadow-[0_4px_12px_rgba(37,99,235,0.15)] hover:shadow-[0_8px_20px_rgba(37,99,235,0.25)] hover:-translate-y-0.5 cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5 text-luxury-gold" />
-              <span>Add Your Review</span>
+              <span>{language === 'en' ? 'Add Your Review' : 'समीक्षा जोड़ें'}</span>
             </button>
           </div>
         </ScrollReveal>
@@ -118,7 +166,7 @@ export default function TestimonialsSection() {
           staggerChildren={0.08}
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
         >
-          {testimonials.map((t) => (
+          {testimonials.map(translateFeedback).map((t) => (
             <ScrollRevealItem key={t.id} className="h-full">
               <Card3DTilt className="h-full">
                 <div
@@ -135,7 +183,7 @@ export default function TestimonialsSection() {
                       {t.isVerified && (
                         <span className="flex items-center space-x-1 text-[9px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full">
                           <ShieldCheck className="w-3.5 h-3.5 animate-pulse-slow" />
-                          <span>Verified Cure</span>
+                          <span>{language === 'en' ? 'Verified Cure' : 'सत्यापित उपचार'}</span>
                         </span>
                       )}
                     </div>
@@ -157,14 +205,14 @@ export default function TestimonialsSection() {
                           {t.patientName}
                         </h4>
                         <span className="text-[10px] text-gray-400 mt-1 block">
-                          Treated for {t.conditionTreated}
+                          {language === 'en' ? `Treated for ${t.conditionTreated}` : `${t.conditionTreated} का इलाज`}
                         </span>
                       </div>
                     </div>
 
                     <div className="text-[10px] text-gray-400 flex items-center space-x-1 font-medium">
                       <ThumbsUp className="w-3 h-3 text-soft-blue" />
-                      <span>Verified Outcome</span>
+                      <span>{language === 'en' ? 'Verified Outcome' : 'सत्यापित परिणाम'}</span>
                     </div>
                   </div>
                 </div>
@@ -190,26 +238,36 @@ export default function TestimonialsSection() {
                   <div className="w-12 h-12 bg-emerald-50 text-emerald-600 rounded-2xl flex items-center justify-center">
                     <CheckCircle className="w-6 h-6 animate-bounce" />
                   </div>
-                  <h3 className="font-display font-bold text-xl text-premium-navy">Feedback Logged</h3>
+                  <h3 className="font-display font-bold text-xl text-premium-navy">
+                    {language === 'en' ? 'Feedback Logged' : 'समीक्षा दर्ज की गई'}
+                  </h3>
                   <p className="font-sans text-xs text-gray-500 max-w-xs mx-auto">
-                    Thank you! Your verified review is queued in Dr. Panwar's moderation panel. It will appear once approved by the administrator.
+                    {language === 'en'
+                      ? "Thank you! Your verified review is queued in Dr. Panwar's moderation panel. It will appear once approved by the administrator."
+                      : 'धन्यवाद! आपकी समीक्षा क्लिनिक मॉडरेटर पैनल में भेज दी गई है। प्रशासक द्वारा स्वीकृत होने के बाद यह यहाँ दिखाई देगी।'}
                   </p>
                 </div>
               ) : (
                 <form onSubmit={handleFeedbackSubmit} className="space-y-4">
                   <div>
-                    <h3 className="font-display font-bold text-lg text-premium-navy">Patient Experience Intake</h3>
+                    <h3 className="font-display font-bold text-lg text-premium-navy">
+                      {language === 'en' ? 'Patient Experience Intake' : 'अपना अनुभव साझा करें'}
+                    </h3>
                     <p className="font-sans text-xs text-gray-500 mt-1">
-                      Share your treatment outcome and help others in Muzaffarnagar find digestive wellness.
+                      {language === 'en'
+                        ? 'Share your treatment outcome and help others in Muzaffarnagar find digestive wellness.'
+                        : 'मुजफ्फरनगर और आसपास के क्षेत्रों के लोगों को सटीक उपचार खोजने में मदद करने के लिए अपना अनुभव लिखें।'}
                     </p>
                   </div>
 
                   {/* Name */}
                   <div>
-                    <label className="block text-xs font-semibold text-gray-600 mb-1.5 uppercase tracking-wider">Your Name</label>
+                    <label className="block text-xs font-semibold text-gray-600 mb-1.5 uppercase tracking-wider">
+                      {language === 'en' ? 'Your Name' : 'आपका नाम'}
+                    </label>
                     <input
                       type="text"
-                      placeholder="e.g. Ramesh Kumar"
+                      placeholder={language === 'en' ? "e.g. Ramesh Kumar" : "जैसे: रमेश कुमार"}
                       value={newFeedback.patientName}
                       onChange={(e) => setNewFeedback({ ...newFeedback, patientName: e.target.value })}
                       className="w-full px-4 py-3 bg-gray-50 border border-gray-200 focus:border-soft-blue focus:bg-white rounded-xl text-xs sm:text-sm transition-all focus:outline-none"
@@ -219,7 +277,9 @@ export default function TestimonialsSection() {
 
                   {/* Condition treated */}
                   <div>
-                    <label className="block text-xs font-semibold text-gray-600 mb-1.5 uppercase tracking-wider">Condition Treated</label>
+                    <label className="block text-xs font-semibold text-gray-600 mb-1.5 uppercase tracking-wider">
+                      {language === 'en' ? 'Condition Treated' : 'किस रोग का इलाज हुआ'}
+                    </label>
                     <select
                       value={newFeedback.conditionTreated}
                       onChange={(e) => setNewFeedback({ ...newFeedback, conditionTreated: e.target.value })}
@@ -233,14 +293,16 @@ export default function TestimonialsSection() {
 
                   {/* Rating Stars */}
                   <div>
-                    <label className="block text-xs font-semibold text-gray-600 mb-2 uppercase tracking-wider">Overall Care Rating</label>
+                    <label className="block text-xs font-semibold text-gray-600 mb-2 uppercase tracking-wider">
+                      {language === 'en' ? 'Overall Care Rating' : 'उपचार रेटिंग'}
+                    </label>
                     <div className="flex space-x-2">
                       {[1, 2, 3, 4, 5].map((star) => (
                         <button
                           key={star}
                           type="button"
                           onClick={() => setNewFeedback({ ...newFeedback, rating: star })}
-                          className="p-1 text-amber-400 hover:scale-110 transition-transform"
+                          className="p-1 text-amber-400 hover:scale-110 transition-transform cursor-pointer"
                         >
                           <Star className={`w-6 h-6 ${star <= newFeedback.rating ? 'fill-amber-400' : 'text-gray-200'}`} />
                         </button>
@@ -250,10 +312,12 @@ export default function TestimonialsSection() {
 
                   {/* Comments */}
                   <div>
-                    <label className="block text-xs font-semibold text-gray-600 mb-1.5 uppercase tracking-wider">Your Experience</label>
+                    <label className="block text-xs font-semibold text-gray-600 mb-1.5 uppercase tracking-wider">
+                      {language === 'en' ? 'Your Experience' : 'आपका अनुभव व संदेश'}
+                    </label>
                     <textarea
                       rows={4}
-                      placeholder="Share details of your clinical diagnosis, surgery, or treatment recovery..."
+                      placeholder={language === 'en' ? "Share details of your clinical diagnosis, surgery, or treatment recovery..." : "अपनी बीमारी, उपचार और स्वस्थ होने के अनुभव के बारे में लिखें..."}
                       value={newFeedback.text}
                       onChange={(e) => setNewFeedback({ ...newFeedback, text: e.target.value })}
                       className="w-full px-4 py-3 bg-gray-50 border border-gray-200 focus:border-soft-blue focus:bg-white rounded-xl text-xs sm:text-sm transition-all focus:outline-none resize-none"
@@ -266,7 +330,7 @@ export default function TestimonialsSection() {
                       type="submit"
                       className="w-full py-3 bg-gradient-to-r from-[#1D4ED8] to-[#3B82F6] hover:from-[#1e40af] hover:to-[#2563eb] text-white text-xs sm:text-sm font-semibold rounded-xl hover:shadow-lg hover:shadow-soft-blue/20 transition-all cursor-pointer"
                     >
-                      Submit Feedback
+                      {language === 'en' ? 'Submit Feedback' : 'समीक्षा जमा करें'}
                     </button>
                   </div>
                 </form>

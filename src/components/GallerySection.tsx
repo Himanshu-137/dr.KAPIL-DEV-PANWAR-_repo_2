@@ -9,18 +9,56 @@ import { Image, X, ZoomIn, Info, ShieldCheck } from 'lucide-react';
 import { db } from '../data/mockDatabase';
 import { GalleryItem } from '../types';
 import { ScrollReveal, ScrollRevealItem } from './PremiumEffects';
+import { useLanguage } from '../context/LanguageContext';
 
 export default function GallerySection() {
+  const { language } = useLanguage();
   const [gallery, setGallery] = useState<GalleryItem[]>(db.getGallery());
   const [activeCategory, setActiveCategory] = useState<'all' | 'clinic' | 'equipment' | 'certificates' | 'events'>('all');
   const [lightboxItem, setLightboxItem] = useState<GalleryItem | null>(null);
 
-  const categories = [
+  const categoriesEn = [
     { id: 'all', label: 'All Media' },
     { id: 'clinic', label: 'Clinic Infrastructure' },
     { id: 'equipment', label: 'Advanced Endoscopy Equipment' },
     { id: 'certificates', label: 'Accreditations & Honors' }
   ];
+
+  const categoriesHi = [
+    { id: 'all', label: 'सभी चित्र' },
+    { id: 'clinic', label: 'क्लिनिक इंफ्रास्ट्रक्चर' },
+    { id: 'equipment', label: 'उन्नत एंडोस्कोपी मशीनें' },
+    { id: 'certificates', label: 'प्रमाणपत्र और सम्मान' }
+  ];
+
+  const categories = language === 'en' ? categoriesEn : categoriesHi;
+
+  const translateGalleryItem = (item: GalleryItem) => {
+    if (language === 'en') return item;
+    const hiMap: Record<string, { title: string; description: string }> = {
+      'g1': {
+        title: 'अत्याधुनिक एडवांस्ड एंडोस्कोपी सुइट',
+        description: 'सुरक्षित जाँच प्रक्रियाओं के लिए अल्ट्रा-हाई-डेफिनिशन वीडियो एंडोस्कोप और उन्नत मेडिकल मॉनिटरिंग सिस्टम से सुसज्जित।'
+      },
+      'g2': {
+        title: 'परामर्श कक्ष और डायग्नोस्टिक्स लाउंज',
+        description: 'जांच और परामर्श के दौरान पूर्ण गोपनीयता और आराम के लिए डिजाइन किया गया एक शांत और स्वच्छ स्थान।'
+      },
+      'g3': {
+        title: 'डॉ. कपिल देव पंवार गैस्ट्रोएंटरोलॉजी में उत्कृष्टता पुरस्कार प्राप्त करते हुए',
+        description: 'पेट और लिवर रोगों के उपचार के क्षेत्र में उत्कृष्ट योगदान के लिए चिकित्सा मंचों पर सम्मानित।'
+      }
+    };
+    const translated = hiMap[item.id];
+    if (translated) {
+      return {
+        ...item,
+        title: translated.title,
+        description: translated.description
+      };
+    }
+    return item;
+  };
 
   const filteredItems = activeCategory === 'all'
     ? gallery
@@ -36,13 +74,15 @@ export default function GallerySection() {
         <ScrollReveal className="text-center max-w-2xl mx-auto mb-16 space-y-4">
           <div className="inline-flex items-center space-x-1.5 px-3 py-1 bg-blue-50 text-soft-blue text-xs font-semibold rounded-full uppercase tracking-wider animate-pulse-slow">
             <Image className="w-3.5 h-3.5 text-soft-blue" />
-            <span>Digital Tour</span>
+            <span>{language === 'en' ? 'Digital Tour' : 'क्लिनिक का अवलोकन'}</span>
           </div>
           <h2 className="font-display font-bold text-3xl sm:text-4xl text-premium-navy tracking-tight">
-            Premium Clinic Tour & Advanced Tech Labs
+            {language === 'en' ? 'Premium Clinic Tour & Advanced Tech Labs' : 'विश्वस्तरीय क्लिनिक व डायग्नोस्टिक लैब का डिजिटल टूर'}
           </h2>
           <p className="font-sans text-gray-500 text-sm leading-relaxed">
-            Take an interactive digital tour of Dr. Panwar's state-of-the-art super-specialty diagnostics labs and premium, sterile inpatient suites.
+            {language === 'en'
+              ? "Take an interactive digital tour of Dr. Panwar's state-of-the-art super-specialty diagnostics labs and premium, sterile inpatient suites."
+              : 'डॉ. कपिल देव पंवार के अत्याधुनिक सुपर-स्पेशलिटी डायग्नोस्टिक्स लैब और पूर्णतः स्वच्छ, रोगाणुरहित ओपीडी व आईपीडी सुइट्स का डिजिटल टूर लें।'}
           </p>
         </ScrollReveal>
 
@@ -78,7 +118,7 @@ export default function GallerySection() {
               className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
             >
               <AnimatePresence mode="popLayout">
-                {filteredItems.map((item) => (
+                {filteredItems.map(translateGalleryItem).map((item) => (
                   <ScrollRevealItem
                     key={item.id}
                     className="h-full"
@@ -106,7 +146,13 @@ export default function GallerySection() {
                       {/* Meta block */}
                       <div className="p-5 space-y-1">
                         <span className="text-[9px] uppercase font-bold text-soft-blue tracking-wider block">
-                          {item.category === 'clinic' ? 'Clinic Space' : item.category === 'equipment' ? 'Equipment Lab' : item.category === 'certificates' ? 'Credentials' : 'Event'}
+                          {item.category === 'clinic' 
+                            ? (language === 'en' ? 'Clinic Space' : 'क्लिनिक स्थल') 
+                            : item.category === 'equipment' 
+                              ? (language === 'en' ? 'Equipment Lab' : 'उपकरण लैब') 
+                              : item.category === 'certificates' 
+                                ? (language === 'en' ? 'Credentials' : 'प्रमाणपत्र') 
+                                : (language === 'en' ? 'Event' : 'आयोजन')}
                         </span>
                         <h4 className="font-display font-bold text-sm text-premium-navy leading-snug line-clamp-1 group-hover:text-soft-blue transition-colors">
                           {item.title}
@@ -124,7 +170,9 @@ export default function GallerySection() {
             </ScrollReveal>
           ) : (
             <div className="text-center py-16">
-              <p className="font-sans text-xs text-gray-400">No photos cataloged under this category yet.</p>
+              <p className="font-sans text-xs text-gray-400">
+                {language === 'en' ? 'No photos cataloged under this category yet.' : 'इस श्रेणी के अंतर्गत अभी कोई चित्र उपलब्ध नहीं हैं।'}
+              </p>
             </div>
           )}
         </motion.div>
@@ -133,7 +181,9 @@ export default function GallerySection() {
         <div className="mt-16 p-4 bg-white rounded-2xl border border-gray-100 flex flex-col sm:flex-row items-center justify-center gap-3 max-w-xl mx-auto shadow-sm">
           <ShieldCheck className="w-5 h-5 text-emerald-500" />
           <span className="font-sans text-xs text-gray-500 font-semibold text-center sm:text-left">
-            Safety Standards: Every diagnostics suite undergoes medical sterile audits daily.
+            {language === 'en'
+              ? 'Safety Standards: Every diagnostics suite undergoes medical sterile audits daily.'
+              : 'सुरक्षा मानक: प्रत्येक जाँच कक्ष का प्रतिदिन चिकित्सकीय सैनिटाइजेशन और कीटाणुशोधन ऑडिट होता है।'}
           </span>
         </div>
 
@@ -165,7 +215,7 @@ export default function GallerySection() {
                 <div className="relative h-[400px] sm:h-[480px] w-full bg-black">
                   <img
                     src={lightboxItem.image}
-                    alt={lightboxItem.title}
+                    alt={translateGalleryItem(lightboxItem).title}
                     className="h-full w-full object-contain"
                     referrerPolicy="no-referrer"
                   />
@@ -178,14 +228,20 @@ export default function GallerySection() {
                   </div>
                   <div>
                     <span className="text-[10px] font-bold text-soft-blue uppercase tracking-widest block">
-                      {lightboxItem.category} Category
+                      {lightboxItem.category === 'clinic' 
+                        ? (language === 'en' ? 'Clinic Space' : 'क्लिनिक स्थल') 
+                        : lightboxItem.category === 'equipment' 
+                          ? (language === 'en' ? 'Equipment Lab' : 'उपकरण लैब') 
+                          : lightboxItem.category === 'certificates' 
+                            ? (language === 'en' ? 'Credentials' : 'प्रमाणपत्र') 
+                            : (language === 'en' ? 'Event' : 'आयोजन')}
                     </span>
                     <h3 className="font-display font-bold text-base sm:text-lg text-premium-navy leading-snug mt-0.5">
-                      {lightboxItem.title}
+                      {translateGalleryItem(lightboxItem).title}
                     </h3>
                     {lightboxItem.description && (
                       <p className="font-sans text-xs text-gray-500 leading-relaxed mt-1.5">
-                        {lightboxItem.description}
+                        {translateGalleryItem(lightboxItem).description}
                       </p>
                     )}
                   </div>
